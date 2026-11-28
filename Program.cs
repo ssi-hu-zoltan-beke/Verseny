@@ -7,6 +7,15 @@ using System.Text;
 
 class Program
 {
+    public struct koordinata
+    {
+        public String nev;
+        public int x;
+        public int y;
+        public int tavolsag;
+        
+        public bool van;
+    }
     // Az egész bemenet szavakra (tokenekre) bontva; szóköz, tab, sortörés mind elválasztó.
     static string[] tok;
     static int pos = 0;
@@ -19,16 +28,99 @@ class Program
 
     static void Main()
     {
-        tok = Console.In.ReadToEnd().Split(new[] { ' ', '\t', '\r', '\n' },
-                                           StringSplitOptions.RemoveEmptyEntries);
-        var sb = new StringBuilder();
 
-        int n = NextInt();
-        long sum = 0;
-        for (int i = 0; i < n; i++) sum += NextLong();
-        sb.Append(sum).Append('\n');
+        // /Users/zozo/Documents/C# projects/Verseny/feladatok/02_2024K
+        StreamReader be = new StreamReader("/Users/zozo/Documents/C# projects/Verseny/feladatok/02_2024K/minta1.be");
+        string[] sorok = new string[8];
 
-        Console.Write(sb.ToString());   // egyszerre írunk ki: gyors
+        List<koordinata> koordinatak = new List<koordinata>();
+        koordinata seged = new koordinata();
+
+        koordinata p = new koordinata();
+        
+        // sorok = be.Split('\n');
+        
+        int i = 0;
+
+        while (!be.EndOfStream)
+        {
+            sorok[i] = be.ReadLine();
+            string[] karakterek = sorok[i].Split(' ');
+            for(int j = 0; j<8; j++)
+            {   
+                if (karakterek[j] == "p")
+                {
+                    p.nev = karakterek[j];
+                    p.x = i;
+                    p.y = j;
+                }
+                else if (karakterek[j] == "u" || karakterek[j] == "m")
+                {
+                    seged.nev = karakterek[j];
+                    seged.x = i;
+                    seged.y = j;
+                    koordinatak.Add(seged);
+                }
+            }
+            i++;
+        }
+
+        for (int j = 0; j < koordinatak.Count; j++)
+        {
+            koordinata aktualis = koordinatak[j];
+            aktualis.tavolsag = Math.Abs(aktualis.x - p.x) + Math.Abs(aktualis.y - p.y);
+            koordinatak[j] = aktualis;
+            
+        }
+        koordinata legrovidebb = new koordinata();
+        legrovidebb.tavolsag = Int32.MaxValue;
+
+
+        bool van = false;
+        for (int j = 0; j < koordinatak.Count; j++)
+        {
+                 if (koordinatak[j].nev == "u")
+            {
+                van = true;
+            }
+        }
+
+        for (int j = 0; j < koordinatak.Count; j++)
+        {
+            koordinata aktualis = koordinatak[j];
+            
+       
+
+            if (legrovidebb.tavolsag != 0 && aktualis.nev != "p" && legrovidebb.tavolsag > aktualis.tavolsag && van == true && aktualis.nev == "u"  )
+            {
+                legrovidebb.tavolsag = aktualis.tavolsag;
+                legrovidebb.nev = aktualis.nev;
+                legrovidebb.x = aktualis.x;
+                legrovidebb.y = aktualis.y;
+
+            }
+            
+            else if (legrovidebb.tavolsag != 0 && aktualis.nev != "p" && legrovidebb.tavolsag > aktualis.tavolsag && van == false)
+            {
+                legrovidebb.tavolsag = aktualis.tavolsag;
+                legrovidebb.nev = aktualis.nev;
+                legrovidebb.x = aktualis.x;
+                legrovidebb.y = aktualis.y;
+            }
+
+       
+
+        Console.WriteLine(van);
+        }
+        Console.WriteLine($"{legrovidebb.nev} ({legrovidebb.x}, {legrovidebb.y}) távolság: {legrovidebb.tavolsag}");
+        
+
+        
+
+
     }
 }
+
+
+
 
