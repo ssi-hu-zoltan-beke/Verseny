@@ -1,0 +1,16 @@
+/Users/zozo/Documents/C# projects/Verseny/bin/Debug/net11.0/Verseny
+/Users/zozo/Documents/C# projects/Verseny/bin/Debug/net11.0/Verseny.deps.json
+/Users/zozo/Documents/C# projects/Verseny/bin/Debug/net11.0/Verseny.runtimeconfig.json
+/Users/zozo/Documents/C# projects/Verseny/bin/Debug/net11.0/Verseny.runtimeconfig.dev.json
+/Users/zozo/Documents/C# projects/Verseny/bin/Debug/net11.0/Verseny.dll
+/Users/zozo/Documents/C# projects/Verseny/bin/Debug/net11.0/Verseny.pdb
+/Users/zozo/Documents/C# projects/Verseny/obj/Debug/net11.0/Verseny.GeneratedMSBuildEditorConfig.editorconfig
+/Users/zozo/Documents/C# projects/Verseny/obj/Debug/net11.0/Verseny.AssemblyInfoInputs.cache
+/Users/zozo/Documents/C# projects/Verseny/obj/Debug/net11.0/Verseny.AssemblyInfo.cs
+/Users/zozo/Documents/C# projects/Verseny/obj/Debug/net11.0/Verseny.csproj.CoreCompileInputs.cache
+/Users/zozo/Documents/C# projects/Verseny/obj/Debug/net11.0/Verseny.dll
+/Users/zozo/Documents/C# projects/Verseny/obj/Debug/net11.0/refint/Verseny.dll
+/Users/zozo/Documents/C# projects/Verseny/obj/Debug/net11.0/Verseny.pdb
+/Users/zozo/Documents/C# projects/Verseny/obj/Debug/net11.0/Verseny.genruntimeconfig.cache
+/Users/zozo/Documents/C# projects/Verseny/obj/Debug/net11.0/ref/Verseny.dll
+/Users/zozo/Documents/C# projects/Verseny/obj/Debug/net11.0/Verseny.csproj.Up2Date
