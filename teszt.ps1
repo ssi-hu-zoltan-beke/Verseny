@@ -1,6 +1,6 @@
-﻿# Használat: .\teszt.ps1 01_2025A
+﻿# Használat: .\teszt.ps1 01_2025A   vagy   .\teszt.ps1 megoldasok\01_2025A
 param([string]$feladat)
-$dir = "feladatok\$feladat"
+if ($feladat -match "[\\/]") { $dir = $feladat } else { $dir = "feladatok\$feladat" }
 if (-not (Test-Path $dir)) { Write-Host "Nincs ilyen feladat: $dir"; exit 1 }
 dotnet build $dir -v q -nologo | Out-Null
 if ($LASTEXITCODE -ne 0) { Write-Host "FORDÍTÁSI HIBA"; dotnet build $dir -v q -nologo; exit 1 }
